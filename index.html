@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lección 15: Lenguaje Figurado - Colegio Escolaris</title>
+    <!-- Tailwind CSS para el diseño -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuración de identidad visual del Colegio Escolaris -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        esNaranja: '#db6015',
+                        esAmarillo: '#f7be00',
+                        esAzul: '#244b5a',
+                        esRojo: '#993921',
+                        esFondo: '#f0f8ff',
+                        esBlanco: '#ffffff',
+                    },
+                    fontFamily: {
+                        sans: ['Segoe UI', 'Tahoma', 'Geneva', 'Verdana', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome para los íconos y flechas -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Animaciones para transición de diapositivas */
+        .slide {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .slide.active {
+            display: flex;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Ocultar scrollbar para un look más limpio de presentación */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #db6015; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-2 md:p-6 font-sans">
+
+    <!-- Contenedor principal de la presentación -->
+    <div class="relative w-full max-w-5xl h-[85vh] min-h-[600px] bg-esFondo rounded-2xl shadow-2xl overflow-hidden flex flex-col border-4 border-esAzul">
+        
+        <!-- Header decorativo -->
+        <div class="h-3 w-full bg-gradient-to-r from-esNaranja via-esAmarillo to-esRojo"></div>
+
+        <!-- Botones de Navegación Laterales (Absolutos) -->
+        <button id="btnPrev" onclick="cambiarSlide(-1)" class="absolute left-2 md:left-4 top-1/2 transform -translate-y-1/2 z-50 text-esAzul hover:text-esNaranja bg-white bg-opacity-70 hover:bg-opacity-100 rounded-full w-12 h-12 md:w-16 md:h-16 flex items-center justify-center text-2xl md:text-4xl shadow-lg transition-all hidden">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button id="btnNext" onclick="cambiarSlide(1)" class="absolute right-2 md:right-4 top-1/2 transform -translate-y-1/2 z-50 text-esAzul hover:text-esNaranja bg-white bg-opacity-70 hover:bg-opacity-100 rounded-full w-12 h-12 md:w-16 md:h-16 flex items-center justify-center text-2xl md:text-4xl shadow-lg transition-all">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <!-- Indicador de progreso -->
+        <div class="absolute top-4 right-6 text-esAzul font-bold text-sm bg-white px-3 py-1 rounded-full shadow z-40">
+            <span id="slideCounter">1</span> / <span id="totalSlides">12</span>
+        </div>
+
+        <!-- CONTENEDOR DE DIAPOSITIVAS -->
+        <div id="sliderContainer" class="flex-1 relative w-full h-full overflow-y-auto overflow-x-hidden px-14 md:px-24 py-8">
+
+            <!-- 1. Portada motivadora -->
+            <section class="slide active flex-col items-center justify-center text-center h-full">
+                <div class="bg-white p-8 rounded-2xl shadow-lg border-t-8 border-esNaranja w-full max-w-2xl">
+                    <span class="inline-block bg-esAmarillo text-esAzul font-bold px-4 py-1 rounded-full text-sm mb-4">Lección 15</span>
+                    <h2 class="text-xl text-esRojo font-bold mb-1">Comunicación y Lenguaje • 6° Primaria</h2>
+                    <h1 class="text-4xl md:text-6xl font-extrabold text-esAzul mb-6 leading-tight">Lenguaje<br>Figurado</h1>
+                    <div class="text-6xl mb-6 text-esNaranja">
+                        <i class="fas fa-theater-masks"></i>
+                    </div>
+                    <p class="text-lg text-gray-700 italic border-l-4 border-esAmarillo pl-4 mx-auto max-w-md">
+                        "Las palabras tienen magia. Hoy aprenderemos a darle alas a nuestra imaginación para expresarnos como grandes escritores."
+                    </p>
+                </div>
+            </section>
+
+            <!-- 2. Objetivos de aprendizaje -->
+            <section class="slide flex-col items-center justify-center h-full">
+                <h2 class="text-3xl font-bold text-esAzul mb-8 text-center flex items-center gap-3">
+                    <i class="fas fa-bullseye text-esRojo"></i> Objetivos de aprendizaje
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-3xl">
+                    <div class="bg-white p-6 rounded-xl shadow border-l-8 border-esNaranja flex items-start gap-4">
+                        <div class="bg-esNaranja text-white rounded-full w-10 h-10 flex items-center justify-center font-bold text-xl flex-shrink-0">1</div>
+                        <p class="text-lg text-esAzul font-medium pt-1">Diferenciar entre el lenguaje literal (real) y el lenguaje figurado (imaginativo).</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow border-l-8 border-esAmarillo flex items-start gap-4">
+                        <div class="bg-esAmarillo text-esAzul rounded-full w-10 h-10 flex items-center justify-center font-bold text-xl flex-shrink-0">2</div>
+                        <p class="text-lg text-esAzul font-medium pt-1">Identificar metáforas, símiles y personificaciones en textos.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow border-l-8 border-esRojo flex items-start gap-4 md:col-span-2">
+                        <div class="bg-esRojo text-white rounded-full w-10 h-10 flex items-center justify-center font-bold text-xl flex-shrink-0">3</div>
+                        <p class="text-lg text-esAzul font-medium pt-1">Utilizar el lenguaje figurado para embellecer nuestras propias expresiones cotidianas.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Activación de conocimientos previos -->
+            <section class="slide flex-col items-center justify-center h-full">
+                <h2 class="text-3xl font-bold text-esAzul mb-6 text-center">
+                    <i class="fas fa-lightbulb text-esAmarillo"></i> ¿Qué sabemos?
+                </h2>
+                <div class="bg-white p-8 rounded-2xl shadow-lg w-full max-w-2xl text-center">
+                    <p class="text-2xl font-bold text-gray-800 mb-6">Imagina que un amigo te dice:</p>
+                    <div class="bg-esFondo border-2 border-dashed border-esAzul p-4 rounded-xl mb-6">
+                        <p class="text-3xl font-bold text-esNaranja italic">"Me muero de hambre"</p>
+                    </div>
+                    <p class="text-lg text-gray-700 mb-6">¿Crees que tu amigo realmente está perdiendo la vida por falta de comida, o solo tiene mucho apetito?</p>
+                    
+                    <div id="btnActivarPrevio" class="bg-esAzul hover:bg-esRojo text-white px-6 py-3 rounded-full text-lg font-bold cursor-pointer transition-colors shadow-md inline-block" onclick="mostrarRespuestaPrevio()">
+                        Toca aquí para ver la respuesta <i class="fas fa-hand-pointer ml-2"></i>
+                    </div>
+
+                    <div id="respPrevio" class="hidden mt-6 bg-green-100 border-l-4 border-green-500 p-4 rounded text-left">
+                        <p class="text-green-800 font-bold"><i class="fas fa-check-circle"></i> ¡Exacto!</p>
+                        <p class="text-green-900 mt-1">Tu amigo no se está muriendo de verdad. Está usando una exageración para que entiendas lo mucho que desea comer. ¡Eso es usar el <strong>lenguaje figurado</strong>!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. Palabras clave -->
+            <section class="slide flex-col items-center justify-center h-full">
+                <h2 class="text-3xl font-bold text-esAzul mb-8 text-center">
+                    <i class="fas fa-key text-esNaranja"></i> Palabras Clave
+                </h2>
+                <p class="text-center text-gray-600 mb-8 font-medium">Toca cada tarjeta para leer su significado.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-4xl">
+                    <!-- Tarjeta 1 -->
+                    <div class="bg-white rounded-xl shadow-md border-t-4 border-esAzul overflow-hidden cursor-pointer group" onclick="toggleCard('def1')">
+                        <div class="bg-esAzul text-white p-4 text-center">
+                            <h3 class="text-xl font-bold">Lenguaje Literal</h3>
+                        </div>
+                        <div class="p-6 text-center">
+                            <i class="fas fa-book text-4xl text-gray-300 mb-4 group-hover:text-esAzul transition-colors"></i>
+                            <p id="def1" class="text-gray-700 hidden text-lg">Es decir las cosas <strong>exactamente como son</strong>. Las palabras mantienen su significado original y real del diccionario.</p>
+                            <p class="text-esNaranja font-bold text-sm mt-2 show-prompt"><i class="fas fa-tap"></i> Toca para revelar</p>
+                        </div>
+                    </div>
+                    <!-- Tarjeta 2 -->
+                    <div class="bg-white rounded-xl shadow-md border-t-4 border-esNaranja overflow-hidden cursor-pointer group" onclick="toggleCard('def2')">
+                        <div class="bg-esNaranja text-white p-4 text-center">
+                            <h3 class="text-xl font-bold">Lenguaje Figurado</h3>
+                        </div>
+                        <div class="p-6 text-center">
+                            <i class="fas fa-paint-brush text-4xl text-gray-300 mb-4 group-hover:text-esNaranja transition-colors"></i>
+                            <p id="def2" class="text-gray-700 hidden text-lg">Es jugar con el significado de las palabras para darles una nueva forma, creando imágenes en la mente del lector para <strong>expresar emociones</strong>.</p>
+                            <p class="text-esAzul font-bold text-sm mt-2 show-prompt"><i class="fas fa-tap"></i> Toca para revelar</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. Contenido principal (Explicación de figuras) -->
+            <section class="slide flex-col items-center justify-center h-full">
+                <div class="w-full max-w-4xl">
+                    <h2 class="text-3xl font-bold text-esAzul mb-6 text-center">Las Figuras Literarias</h2>
+                    <p class="text-lg text-center mb-8">El lenguaje figurado usa herramientas especiales llamadas <strong>figuras literarias</strong>. Hoy conoceremos tres muy importantes:</p>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-white p-5 rounded-lg shadow border-l-8 border-esNaranja flex flex-col md:flex-row items-center gap-4">
+                            <div class="bg-orange-100 p-4 rounded-full text-esNaranja text-2xl"><i class="fas fa-balance-scale"></i></div>
+                            <div>
+                                <h3 class="text-xl font-bold text-esRojo">1. Símil (o comparación)</h3>
+                                <p class="text-gray-700">Compara dos cosas usando palabras de enlace como: <em>"como", "igual que", "parece"</em>.</p>
+                                <p class="text-esAzul font-medium mt-1 bg-blue-50 p-2 rounded">Ejemplo: Sus ojos brillaban <strong>como</strong> dos estrellas.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-lg shadow border-l-8 border-esAmarillo flex flex-col md:flex-row items-center gap-4">
+                            <div class="bg-yellow-100 p-4 rounded-full text-esAmarillo text-2xl"><i class="fas fa-exchange-alt"></i></div>
+                            <div>
+                                <h3 class="text-xl font-bold text-esRojo">2. Metáfora</h3>
+                                <p class="text-gray-700">Identifica a una cosa con otra sin usar palabras de enlace. Dice que una cosa <em>es</em> la otra.</p>
+                                <p class="text-esAzul font-medium mt-1 bg-blue-50 p-2 rounded">Ejemplo: Las perlas de su boca (refiriéndose a los dientes blancos).</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-5 rounded-lg shadow border-l-8 border-esAzul flex flex-col md:flex-row items-center gap-4">
+                            <div class="bg-blue-100 p-4 rounded-full text-esAzul text-2xl"><i class="fas fa-smile"></i></div>
+                            <div>
+                                <h3 class="text-xl font-bold text-esRojo">3. Personificación</h3>
+                                <p class="text-gray-700">Le da características humanas (sentir, hablar, llorar) a animales u objetos inanimados.</p>
+                                <p class="text-esAzul font-medium mt-1 bg-blue-50 p-2 rounded">Ejemplo: El viento <strong>susurraba</strong> secretos en el bosque.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. Exploración visual -->
+            <section class="slide flex-col items-center justify-center h-full">
+                <h2 class="text-3xl font-bold text-esAzul mb-4 text-center">
+                    <i class="fas fa-search text-esAmarillo"></i> Exploración Visual
+                </h2>
+                <p class="text-center text-lg mb-6">Toca los elementos del paisaje para descubrir la magia del lenguaje figurado.</p>
+                
+                <div class="relative w-full max-w-3xl bg-blue-200 h-64 md:h-80 rounded-2xl shadow-inner border-4 border-white overflow-hidden mx-auto mb-6">
+                    <!-- Cielo y Sol -->
+                    <div class="absolute top-4 right-8 text-esAmarillo text-6xl cursor-pointer hover:scale-110 transition-transform" onclick="mostrarExploracion('sol')">
+                        <i class="fas fa-sun drop-shadow-md"></i>
+                        <span class="absolute -bottom-6 -left-2 text-xs bg-white text-esAzul px-2 py-1 rounded font-bold shadow animate-pulse">¡Tócame!</span>
+                    </div>
+                    <!-- Nubes -->
+                    <div class="absolute top-10 left-10 text-white text-5xl cursor-pointer hover:scale-110 transition-transform" onclick="mostrarExploracion('nube')">
+                        <i class="fas fa-cloud drop-shadow-md"></i>
+                        <span class="absolute -bottom-6 -left-2 text-xs bg-white text-esAzul px-2 py-1 rounded font-bold shadow animate-pulse">¡Tócame!</span>
+                    </div>
+                    <!-- Río (Fondo abajo) -->
+                    <div class="absolute bottom-0 w-full h-20 bg-blue-500 border-t-4 border-blue-400 cursor-pointer hover:bg-blue-600 transition-colors flex items-center justify-center" onclick="mostrarExploracion('rio')">
+                        <i class="fas fa-water text-white text-3xl opacity-70"></i>
+                        <span class="absolute top-2 text-xs bg-white text-esAzul px-2 py-1 rounded font-bold shadow animate-pulse">¡Toca el río!</span>
+                    </div>
+                </div>
+
+                <div id="mensajeExploracion" class="min-h-[100px] w-full max-w-3xl bg-white p-6 rounded-xl shadow border-2 border-dashed border-gray-300 flex items-center justify-center text-center">
+                    <p class="text-gray-500 text-lg italic"><i class="fas fa-info-circle"></i> Selecciona un elemento del paisaje arriba...</p>
+                </div>
+            </section>
+
+            <!-- 7. Actividad de comprensión (Selección múltiple con retroalimentación) -->
+            <section class="slide flex-col items-center justify-center h-full">
+                <h2 class="text-3xl font-bold text-esAzul mb-6 text-center">
+                    <i class="fas fa-clipboard-check text-esNaranja"></i> Demuestra lo que sabes
+                </h2>
+                
+                <div class="bg-white p-6 rounded-2xl shadow-lg w-full max-w-2xl text-center" id="quizContainer1">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Lee la siguiente oración e identifica la figura literaria:</h3>
+                    <div class="bg-esFondo p-4 rounded-xl mb-6 border-l-4 border-esRojo">
+                        <p class="text-2xl font-bold text-esAzul italic">"El reloj nos miraba desde la pared recordándonos la hora."</p>
+                    </div>
+                    
+                    <div class="flex flex-col gap-3">
+                        <button class="bg-gray-100 hover:bg-esFondo text-esAzul font-bold py-3 px-6 rounded-xl border border-gray-300 transition-colors" onclick="verificarRespuesta1(this, 'símil')">A) Símil</button>
+                        <button class="bg-gray-100 hover:bg-esFondo text-esAzul font-bold py-3 px-6 rounded-xl border border-gray-300 transition-colors" onclick="verificarRespuesta1(this, 'metáfora')">B) Metáfora</button>
+                        <button class="bg-gray-100 hover:bg-esFondo text-esAzul font-bold py-3 px-6 rounded-xl border border-gray-300 transition-colors" onclick="verificarRespuesta1(this, 'personificación')">C) Personificación</button>
+                    </div>
+
+                    <!-- Retroalimentación Modal Interno -->
+                    <div id="retro1" class="hidden mt-6 p-4 rounded-xl text-left shadow-inner">
+                        <h4 id="retro1-titulo" class="font-bold text-lg mb-2"></h4>
+                        <p id="retro1-mensaje" class="text-sm"></p>
+                        <button onclick="reiniciarActividad1()" id="btnReintentar1" class="mt-4 bg-esRojo hover:bg-red-800 text-white px-4 py-2 rounded font-bold text-sm hidden">
+                            <i class="fas fa-undo"></i> Intentar nuevamente
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. Juego educativo (Clasificar con clics) -->
+            <section class="slide flex-col items-center justify-start h-full pt-4">
+                <h2 class="text-2xl font-bold text-esAzul mb-2 text-center">
+                    <i class="fas fa-gamepad text-esAmarillo"></i> Juego: Empareja la figura
+                </h2>
+                <p class="text-center text-gray-600 mb-4 text-sm">Toca el botón correspondiente al lado de cada frase.</p>
+
+                <div class="w-full max-w-3xl space-y-4">
+                    <!-- Frase 1 -->
+                    <div class="bg-white p-4 rounded-lg shadow flex flex-col md:flex-row justify-between items-center gap-4 border border-gray-200">
+                        <p class="text-lg font-medium text-gray-800 italic flex-1">"Tus abrazos son como una cobija calientita."</p>
+                        <div class="flex gap-2" id="opciones-frase1">
+                            <button onclick="jugarClasificar('frase1', 'Símil')" class="bg-blue-100 hover:bg-blue-200 text-esAzul font-bold py-1 px-3 rounded">Símil</button>
+                            <button onclick="jugarClasificar('frase1', 'Metáfora')" class="bg-orange-100 hover:bg-orange-200 text-esNaranja font-bold py-1 px-3 rounded">Metáfora</button>
+                            <button onclick="jugarClasificar('frase1', 'Personificación')" class="bg-green-100 hover:bg-green-200 text-green-700 font-bold py-1 px-3 rounded">Personif.</button>
+                        </div>
+                        <div id="res-frase1" class="hidden text-xl font-bold w-8 text-center"></div>
+                    </div>
+                    
+                    <!-- Frase 2 -->
+                    <div class="bg-white p-4 rounded-lg shadow flex flex-col md:flex-row justify-between items-center gap-4 border border-gray-200">
+                        <p class="text-lg font-medium text-gray-800 italic flex-1">"La escuela es nuestro segundo hogar."</p>
+                        <div class="flex gap-2" id="opciones-frase2">
+                            <button onclick="jugarClasificar('frase2', 'Símil')" class="bg-blue-100 hover:bg-blue-200 text-esAzul font-bold py-1 px-3 rounded">Símil</button>
+                            <button onclick="jugarClasificar('frase2', 'Metáfora')" class="bg-orange-100 hover:bg-orange-200 text-esNaranja font-bold py-1 px-3 rounded">Metáfora</button>
+                            <button onclick="jugarClasificar('frase2', 'Personificación')" class="bg-green-100 hover:bg-green-200 text-green-700 font-bold py-1 px-3 rounded">Personif.</button>
+                        </div>
+                        <div id="res-frase2" class="hidden text-xl font-bold w-8 text-center"></div>
+                    </div>
+
+                    <!-- Frase 3 -->
+                    <div class="bg-white p-4 rounded-lg shadow flex flex-col md:flex-row justify-between items-center gap-4 border border-gray-200">
+                        <p class="text-lg font-medium text-gray-800 italic flex-1">"Las estrellas bailaban en la noche oscura."</p>
+                        <div class="flex gap-2" id="opciones-frase3">
+                            <button onclick="jugarClasificar('frase3', 'Símil')" class="bg-blue-100 hover:bg-blue-200 text-esAzul font-bold py-1 px-3 rounded">Símil</button>
+                            <button onclick="jugarClasificar('frase3', 'Metáfora')" class="bg-orange-100 hover:bg-orange-200 text-esNaranja font-bold py-1 px-3 rounded">Metáfora</button>
+                            <button onclick="jugarClasificar('frase3', 'Personificación')" class="bg-green-100 hover:bg-green-200 text-green-700 font-bold py-1 px-3 rounded">Personif.</button>
+                        </div>
+                        <div id="res-frase3" class="hidden text-xl font-bold w-8 text-center"></div>
+                    </div>
+                </div>
+
+                <div id="mensajeJuego" class="mt-6 font-bold text-lg hidden p-3 rounded-lg text-center w-full max-w-3xl"></div>
+                <button onclick="reiniciarJuego()" id="btnReiniciarJuego" class="mt-4 bg-gray-200 hover:bg-gray-300 text-gray-700 px-4 py-2 rounded font-bold shadow hidden">
+                    <i class="fas fa-redo"></i> Jugar de nuevo
+                </button>
+            </section>
+
+            <!-- 9. Aplicación práctica -->
+            <section class="slide flex-col items-center justify-center h-full">
+                <h2 class="text-3xl font-bold text-esAzul mb-6 text-center">
+                    <i class="fas fa-pencil-alt text-esRojo"></i> Aplícalo en tu vida
+                </h2>
+                <div class="bg-white p-6 rounded-2xl shadow-lg w-full max-w-3xl flex flex-col items-center">
+                    <div class="w-20 h-20 bg-esFondo rounded-full flex items-center justify-center mb-4 border-4 border-esAmarillo">
+                        <i class="fas fa-running text-3xl text-esNaranja"></i>
+                    </div>
+                    <p class="text-xl text-center text-gray-800 mb-6">Acabas de correr una carrera muy larga en educación física y te sientes extremadamente cansado.</p>
+                    <p class="font-bold text-esAzul mb-4 text-center">¿Cómo lo dirías usando <span class="text-esRojo">lenguaje figurado (metáfora o exageración)</span>?</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
+                        <button onclick="checkAplicacion(this, false)" class="app-btn bg-gray-50 border-2 border-gray-200 p-4 rounded-xl text-left hover:border-esNaranja transition-all">
+                            "Estoy muy cansado."
+                        </button>
+                        <button onclick="checkAplicacion(this, true)" class="app-btn bg-gray-50 border-2 border-gray-200 p-4 rounded-xl text-left hover:border-esNaranja transition-all">
+                            "Siento que corrí un maratón de mil kilómetros."
+                        </button>
+                        <button onclick="checkAplicacion(this, false)" class="app-btn bg-gray-50 border-2 border-gray-200 p-4 rounded-xl text-left hover:border-esNaranja transition-all">
+                            "Me duelen las piernas por correr."
+                        </button>
+                        <button onclick="checkAplicacion(this, true)" class="app-btn bg-gray-50 border-2 border-gray-200 p-4 rounded-xl text-left hover:border-esNaranja transition-all">
+                            "Mis piernas son de gelatina."
+                        </button>
+                    </div>
+
+                    <div id="retroAplicacion" class="hidden w-full mt-6 p-4 bg-green-100 text-green-800 rounded-lg border-l-4 border-green-500 font-medium">
+                        <i class="fas fa-check-circle"></i> ¡Muy bien! Has elegido expresiones que transforman la realidad en imágenes fuertes y creativas.
+                    </div>
+                    <div id="retroAplicacionMal" class="hidden w-full mt-6 p-4 bg-yellow-100 text-yellow-800 rounded-lg border-l-4 border-yellow-500 font-medium flex justify-between items-center">
+                        <span><i class="fas fa-exclamation-triangle"></i> Esa es una forma <b>literal</b> (real) de decirlo. Busca la opción que suene imaginativa.</span>
+                        <button onclick="reintentarAplicacion()" class="bg-yellow-200 hover:bg-yellow-300 px-3 py-1 rounded font-bold text-sm">Reintentar</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 10. Repaso final -->
+            <section class="slide flex-col items-center justify-start h-full pt-4">
+                <h2 class="text-3xl font-bold text-esAzul mb-4 text-center">
+                    <i class="fas fa-tasks text-esNaranja"></i> Repaso Final
+                </h2>
+                <p class="text-center text-sm text-gray-600 mb-6">Responde Verdadero (V) o Falso (F) tocando la opción correcta.</p>
+
+                <div class="w-full max-w-3xl space-y-3">
+                    <!-- Pregunta 1 -->
+                    <div class="bg-white p-4 rounded-lg shadow border-l-4 border-esAzul flex justify-between items-center">
+                        <p class="text-gray-800 font-medium">1. El lenguaje literal usa las palabras con su significado real.</p>
+                        <div class="flex gap-2 ml-4">
+                            <button onclick="checkVF(1, true, this)" class="btn-vf1 w-10 h-10 rounded-full font-bold bg-gray-200 hover:bg-blue-200">V</button>
+                            <button onclick="checkVF(1, false, this)" class="btn-vf1 w-10 h-10 rounded-full font-bold bg-gray-200 hover:bg-blue-200">F</button>
+                        </div>
+                    </div>
+                    <div id="retro-vf1" class="hidden text-sm px-4 py-2 rounded bg-gray-100 text-gray-700"></div>
+
+                    <!-- Pregunta 2 -->
+                    <div class="bg-white p-4 rounded-lg shadow border-l-4 border-esNaranja flex justify-between items-center">
+                        <p class="text-gray-800 font-medium">2. "Tu voz es como música" es un ejemplo de Personificación.</p>
+                        <div class="flex gap-2 ml-4">
+                            <button onclick="checkVF(2, false, this)" class="btn-vf2 w-10 h-10 rounded-full font-bold bg-gray-200 hover:bg-orange-200">V</button>
+                            <button onclick="checkVF(2, true, this)" class="btn-vf2 w-10 h-10 rounded-full font-bold bg-gray-200 hover:bg-orange-200">F</button>
+                        </div>
+                    </div>
+                    <div id="retro-vf2" class="hidden text-sm px-4 py-2 rounded bg-gray-100 text-gray-700"></div>
+
+                    <!-- Pregunta 3 -->
+                    <div class="bg-white p-4 rounded-lg shadow border-l-4 border-esAmarillo flex justify-between items-center">
+                        <p class="text-gray-800 font-medium">3. La metáfora compara dos cosas SIN usar la palabra "como".</p>
+                        <div class="flex gap-2 ml-4">
+                            <button onclick="checkVF(3, true, this)" class="btn-vf3 w-10 h-10 rounded-full font-bold bg-gray-200 hover:bg-yellow-200">V</button>
+                            <button onclick="checkVF(3, false, this)" class="btn-vf3 w-10 h-10 rounded-full font-bold bg-gray-200 hover:bg-yellow-200">F</button>
+                        </div>
+                    </div>
+                    <div id="retro-vf3" class="hidden text-sm px-4 py-2 rounded bg-gray-100 text-gray-700"></div>
+                </div>
+                
+                <button onclick="reiniciarVF()" class="mt-4 text-sm text-esRojo font-bold underline cursor-pointer hover:text-red-800 hidden" id="btnReiniciarVF">Restablecer respuestas</button>
+            </section>
+
+            <!-- 11. Metacognición -->
+            <section class="slide flex-col items-center justify-center h-full">
+                <h2 class="text-3xl font-bold text-esAzul mb-8 text-center">
+                    <i class="fas fa-brain text-esRojo"></i> Momento de Reflexión
+                </h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-4xl">
+                    <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-esAzul text-center">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4 text-esAzul text-2xl">
+                            <i class="fas fa-question"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2 text-gray-800">¿Qué aprendí hoy?</h3>
+                        <p class="text-gray-600 text-sm">Piensa en la diferencia entre decir algo literalmente o usar la imaginación.</p>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-esNaranja text-center">
+                        <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4 text-esNaranja text-2xl">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2 text-gray-800">¿Para qué me sirve?</h3>
+                        <p class="text-gray-600 text-sm">Reflexiona cómo puedes usar estas figuras al escribir cuentos, poemas o al hablar con tus amigos.</p>
+                    </div>
+                </div>
+                <div class="mt-8 bg-esFondo p-4 rounded-xl border border-esAzul border-dashed max-w-2xl w-full text-center">
+                    <p class="font-medium text-esAzul"><i class="fas fa-comment-dots"></i> Responde estas preguntas en tu mente o coméntalas con tu familia o maestro virtual.</p>
+                </div>
+            </section>
+
+            <!-- 12. Cierre y reconocimiento -->
+            <section class="slide flex-col items-center justify-center h-full text-center">
+                <div class="bg-white p-10 rounded-3xl shadow-2xl border-8 border-esAmarillo w-full max-w-xl relative overflow-hidden">
+                    <div class="absolute -top-10 -right-10 text-esNaranja opacity-20 text-9xl"><i class="fas fa-medal"></i></div>
+                    
+                    <h2 class="text-4xl font-extrabold text-esAzul mb-4 relative z-10">¡Felicidades!</h2>
+                    <div class="w-32 h-32 bg-gradient-to-tr from-esAmarillo to-esNaranja rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg relative z-10">
+                        <i class="fas fa-trophy text-5xl text-white"></i>
+                    </div>
+                    <p class="text-xl text-gray-800 font-bold mb-2 relative z-10">Has completado la lección 15.</p>
+                    <p class="text-gray-600 relative z-10">Ahora eres todo un experto en descubrir la magia escondida detrás del <strong>Lenguaje Figurado</strong>.</p>
+                    
+                    <div class="mt-8 inline-block bg-esAzul text-white px-6 py-2 rounded-full font-bold shadow relative z-10">
+                        Colegio Escolaris
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Scripts para funcionalidad interactiva -->
+    <script>
+        // --- Navegación de Diapositivas ---
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const btnPrev = document.getElementById('btnPrev');
+        const btnNext = document.getElementById('btnNext');
+        const slideCounter = document.getElementById('slideCounter');
+        const totalSlides = document.getElementById('totalSlides');
+
+        totalSlides.textContent = slides.length;
+
+        function cambiarSlide(direction) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide += direction;
+            
+            // Límites
+            if (currentSlide < 0) currentSlide = 0;
+            if (currentSlide >= slides.length) currentSlide = slides.length - 1;
+            
+            slides[currentSlide].classList.add('active');
+            actualizarNavegacion();
+        }
+
+        function actualizarNavegacion() {
+            slideCounter.textContent = currentSlide + 1;
+            
+            // Mostrar/ocultar botones de navegación
+            if (currentSlide === 0) {
+                btnPrev.classList.add('hidden');
+            } else {
+                btnPrev.classList.remove('hidden');
+            }
+
+            if (currentSlide === slides.length - 1) {
+                btnNext.classList.add('hidden');
+            } else {
+                btnNext.classList.remove('hidden');
+            }
+        }
+
+        // --- Actividad 3: Conocimientos previos ---
+        function mostrarRespuestaPrevio() {
+            document.getElementById('respPrevio').classList.remove('hidden');
+            document.getElementById('btnActivarPrevio').classList.add('hidden');
+        }
+
+        // --- Actividad 4: Tarjetas Palabras Clave ---
+        function toggleCard(id) {
+            const element = document.getElementById(id);
+            const prompt = element.nextElementSibling;
+            if (element.classList.contains('hidden')) {
+                element.classList.remove('hidden');
+                prompt.classList.add('hidden');
+            }
+        }
+
+        // --- Actividad 6: Exploración Visual ---
+        function mostrarExploracion(elemento) {
+            const caja = document.getElementById('mensajeExploracion');
+            let contenido = "";
+            if (elemento === 'sol') {
+                contenido = `<h4 class="text-xl font-bold text-esNaranja mb-1">"El sol nos sonríe hoy"</h4>
+                             <p class="text-gray-700"><strong>Personificación:</strong> Se le da al sol la cualidad humana de sonreír para decir que el día está brillante y agradable.</p>`;
+            } else if (elemento === 'nube') {
+                contenido = `<h4 class="text-xl font-bold text-gray-500 mb-1">"Las nubes son algodones de azúcar"</h4>
+                             <p class="text-gray-700"><strong>Metáfora:</strong> Identifica a las nubes con el algodón de azúcar por ser blancas y esponjosas (sin usar "como").</p>`;
+            } else if (elemento === 'rio') {
+                contenido = `<h4 class="text-xl font-bold text-blue-500 mb-1">"El río corre veloz como un galgo"</h4>
+                             <p class="text-gray-700"><strong>Símil:</strong> Compara la velocidad del agua con la de un perro muy rápido, usando la palabra clave "como".</p>`;
+            }
+            caja.innerHTML = contenido;
+            caja.classList.remove('border-dashed', 'border-gray-300');
+            caja.classList.add('border-solid', 'border-esAzul', 'bg-blue-50');
+        }
+
+        // --- Actividad 7: Comprensión ---
+        function verificarRespuesta1(btn, respuesta) {
+            // Deshabilitar botones
+            const botones = document.getElementById('quizContainer1').querySelectorAll('button:not(#btnReintentar1)');
+            botones.forEach(b => {
+                b.disabled = true;
+                b.classList.remove('bg-gray-100', 'hover:bg-esFondo');
+                b.classList.add('bg-gray-200', 'opacity-50', 'cursor-not-allowed');
+            });
+            btn.classList.remove('bg-gray-200', 'opacity-50');
+            btn.classList.add('opacity-100');
+
+            const retro = document.getElementById('retro1');
+            const titulo = document.getElementById('retro1-titulo');
+            const mensaje = document.getElementById('retro1-mensaje');
+            const btnReintentar = document.getElementById('btnReintentar1');
+
+            retro.classList.remove('hidden', 'bg-green-100', 'text-green-800', 'bg-red-100', 'text-red-800');
+
+            if (respuesta === 'personificación') {
+                btn.classList.add('bg-green-500', 'text-white', 'border-green-600');
+                retro.classList.add('bg-green-100', 'text-green-800');
+                titulo.innerHTML = '<i class="fas fa-check-circle"></i> ¡Excelente!';
+                mensaje.innerHTML = 'Es una <strong>Personificación</strong> porque los relojes no pueden "mirar", se le está dando una acción humana a un objeto.';
+                btnReintentar.classList.add('hidden');
+            } else {
+                btn.classList.add('bg-red-500', 'text-white', 'border-red-600');
+                retro.classList.add('bg-red-100', 'text-red-800');
+                titulo.innerHTML = '<i class="fas fa-times-circle"></i> Ups, esa no es.';
+                if(respuesta === 'símil') mensaje.innerHTML = 'Recuerda que el símil requiere palabras como "igual a" o "como". Aquí no hay comparación directa.';
+                if(respuesta === 'metáfora') mensaje.innerHTML = 'La metáfora reemplaza un nombre por otro. Aquí el reloj está haciendo una acción propia de los humanos (mirar).';
+                btnReintentar.classList.remove('hidden');
+            }
+        }
+
+        function reiniciarActividad1() {
+            const botones = document.getElementById('quizContainer1').querySelectorAll('button:not(#btnReintentar1)');
+            botones.forEach(b => {
+                b.disabled = false;
+                b.className = 'bg-gray-100 hover:bg-esFondo text-esAzul font-bold py-3 px-6 rounded-xl border border-gray-300 transition-colors';
+            });
+            document.getElementById('retro1').classList.add('hidden');
+        }
+
+        // --- Actividad 8: Juego de Emparejar ---
+        const respuestasJuego = {
+            'frase1': 'Símil',          // Tus abrazos son COMO...
+            'frase2': 'Metáfora',       // La escuela ES...
+            'frase3': 'Personificación' // Las estrellas BAILABAN...
+        };
+        let aciertosJuego = 0;
+
+        function jugarClasificar(idFrase, seleccion) {
+            const correcta = respuestasJuego[idFrase];
+            const divOpciones = document.getElementById('opciones-' + idFrase);
+            const divRes = document.getElementById('res-' + idFrase);
+            const msgFinal = document.getElementById('mensajeJuego');
+
+            if (seleccion === correcta) {
+                divOpciones.classList.add('hidden');
+                divRes.classList.remove('hidden');
+                divRes.innerHTML = '<i class="fas fa-check text-green-500"></i>';
+                aciertosJuego++;
+            } else {
+                // Efecto de error visual (shake y rojo corto)
+                divOpciones.classList.add('animate-pulse');
+                setTimeout(() => divOpciones.classList.remove('animate-pulse'), 500);
+            }
+
+            if (aciertosJuego === 3) {
+                msgFinal.classList.remove('hidden');
+                msgFinal.classList.add('bg-green-100', 'text-green-800');
+                msgFinal.innerHTML = '<i class="fas fa-star"></i> ¡Completado! Lograste clasificar todas las figuras correctamente.';
+                document.getElementById('btnReiniciarJuego').classList.remove('hidden');
+            }
+        }
+
+        function reiniciarJuego() {
+            aciertosJuego = 0;
+            ['frase1', 'frase2', 'frase3'].forEach(id => {
+                document.getElementById('opciones-' + id).classList.remove('hidden');
+                document.getElementById('res-' + id).classList.add('hidden');
+            });
+            document.getElementById('mensajeJuego').classList.add('hidden');
+            document.getElementById('btnReiniciarJuego').classList.add('hidden');
+        }
+
+        // --- Actividad 9: Aplicación ---
+        function checkAplicacion(btn, correcta) {
+            // Resetear todos los botones de la app
+            const botones = document.querySelectorAll('.app-btn');
+            botones.forEach(b => b.classList.remove('ring-4', 'ring-esNaranja', 'bg-orange-50'));
+            
+            btn.classList.add('ring-4', 'ring-esNaranja', 'bg-orange-50');
+            
+            if(correcta) {
+                document.getElementById('retroAplicacion').classList.remove('hidden');
+                document.getElementById('retroAplicacionMal').classList.add('hidden');
+            } else {
+                document.getElementById('retroAplicacion').classList.add('hidden');
+                document.getElementById('retroAplicacionMal').classList.remove('hidden');
+            }
+        }
+
+        function reintentarAplicacion() {
+            const botones = document.querySelectorAll('.app-btn');
+            botones.forEach(b => b.classList.remove('ring-4', 'ring-esNaranja', 'bg-orange-50'));
+            document.getElementById('retroAplicacion').classList.add('hidden');
+            document.getElementById('retroAplicacionMal').classList.add('hidden');
+        }
+
+        // --- Actividad 10: Verdadero/Falso ---
+        function checkVF(pregunta, esCorrecta, btn) {
+            const btns = document.querySelectorAll('.btn-vf' + pregunta);
+            btns.forEach(b => {
+                b.disabled = true;
+                b.classList.remove('bg-blue-200', 'bg-orange-200', 'bg-yellow-200', 'bg-gray-200');
+                b.classList.add('bg-gray-300', 'opacity-50');
+            });
+            btn.classList.remove('bg-gray-300', 'opacity-50');
+            btn.classList.add('opacity-100');
+
+            const retro = document.getElementById('retro-vf' + pregunta);
+            retro.classList.remove('hidden', 'bg-green-100', 'text-green-800', 'bg-red-100', 'text-red-800');
+
+            if(esCorrecta) {
+                btn.classList.add('bg-green-500', 'text-white');
+                retro.classList.add('bg-green-100', 'text-green-800');
+                retro.innerHTML = '<i class="fas fa-check"></i> ¡Correcto!';
+                if(pregunta === 2) retro.innerHTML += ' (Es un Símil, no personificación)';
+            } else {
+                btn.classList.add('bg-red-500', 'text-white');
+                retro.classList.add('bg-red-100', 'text-red-800');
+                retro.innerHTML = '<i class="fas fa-times"></i> Incorrecto, piensa bien la definición.';
+            }
+            document.getElementById('btnReiniciarVF').classList.remove('hidden');
+        }
+
+        function reiniciarVF() {
+            for(let i=1; i<=3; i++) {
+                const btns = document.querySelectorAll('.btn-vf' + i);
+                btns.forEach(b => {
+                    b.disabled = false;
+                    b.className = `btn-vf${i} w-10 h-10 rounded-full font-bold bg-gray-200 hover:bg-opacity-80 transition-colors`;
+                });
+                document.getElementById('retro-vf' + i).classList.add('hidden');
+            }
+            document.getElementById('btnReiniciarVF').classList.add('hidden');
+        }
+
+    </script>
+</body>
+</html>
